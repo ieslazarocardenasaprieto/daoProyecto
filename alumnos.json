@@ -1,0 +1,26 @@
+[
+    {
+        "apellidos": "Prieto Alonso",
+        "grupo_id": "1",
+        "nia": "1",
+        "genero": "masculino",
+        "fecha_nacimiento": "2006-05-17",
+        "nombre": "Alejandro"
+    },
+    {
+        "apellidos": "Prieto ALonso",
+        "grupo_id": "2",
+        "nia": "2",
+        "genero": "masculino",
+        "fecha_nacimiento": "2006-05-17",
+        "nombre": "Sergio"
+    },
+    {
+        "apellidos": "Narvaez Cross",
+        "grupo_id": "1",
+        "nia": "4",
+        "genero": "M",
+        "fecha_nacimiento": "2006-06-11",
+        "nombre": "Pedro"
+    }
+]
