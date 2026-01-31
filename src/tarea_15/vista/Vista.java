@@ -7,11 +7,18 @@ import tarea_15.model.Grupo;
 
 public interface Vista {
 	Alumnos leerAlumno();
+
 	void mostrar(List<Alumnos> alumnos);
+
 	void mensaje(String msg);
+
 	Grupo leerGrupo();
+
 	int leerNia();
+
 	String leerNombre();
+
 	int menu();
+
 	int leerIdGrupo();
 }

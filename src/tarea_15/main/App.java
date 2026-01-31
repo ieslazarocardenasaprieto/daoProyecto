@@ -1,6 +1,5 @@
 package tarea_15.main;
 
-
 import java.sql.SQLException;
 
 import tarea_15.controlador.Controller;
@@ -17,15 +16,15 @@ public class App {
 		// TODO Auto-generated method stub
 		testDao();
 	}
-	
+
 	public static void testDao() throws SQLException {
-		
+
 		AlumnosDao daoA = AlumnosDaoImpl.getInstance();
 		GrupoDao daoG = GrupoDaoImpl.getInstance();
 		Vista vista = new VistaConsola();
 		Controller controlador = new Controller(daoA, vista, daoG);
 		controlador.ejecutar();
-		
+
 	}
-	
+
 }

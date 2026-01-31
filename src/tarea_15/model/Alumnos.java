@@ -4,13 +4,13 @@ import java.time.LocalDate;
 
 public class Alumnos {
 	private int nia;
-    private String nombre;
-    private String apellidos;
-    private String genero;
-    private LocalDate fechaNacimiento;
-    private int grupo;
-    
-    public Alumnos(int nia, String nombre, String apellidos, String genero, LocalDate fechaNacimiento, int grupo) {
+	private String nombre;
+	private String apellidos;
+	private String genero;
+	private LocalDate fechaNacimiento;
+	private int grupo;
+
+	public Alumnos(int nia, String nombre, String apellidos, String genero, LocalDate fechaNacimiento, int grupo) {
 		super();
 		this.nia = nia;
 		this.nombre = nombre;
@@ -68,5 +68,4 @@ public class Alumnos {
 		this.grupo = grupo;
 	}
 
-    
 }
