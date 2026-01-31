@@ -102,6 +102,16 @@ public class VistaConsola implements Vista {
 	}
 
 	@Override
+	public void mPG(List<Alumnos> alumnos) {
+		// TODO Auto-generated method stub
+		for (Alumnos al : alumnos) {
+			System.out.println("Nombre: "+al.getNombre()+" Apellidos: "+al.getApellidos()+" id grupo: "+al.getGrupo());
+		}
+	}
+	
+	
+	
+	@Override
 	public int menu() {
 
 		System.out.println("\n--- MENÚ DE GESTIÓN DE ALUMNOS ---");
@@ -122,4 +132,6 @@ public class VistaConsola implements Vista {
 
 		return opcion;
 	}
+
+	
 }

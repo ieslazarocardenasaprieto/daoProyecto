@@ -1,6 +1,7 @@
 package tarea_15.controlador;
 
 import java.sql.SQLException;
+import java.util.List;
 
 import tarea_15.dao.AlumnosDao;
 import tarea_15.dao.GrupoDao;
@@ -22,12 +23,7 @@ public class Controller {
 	}
 
 	public void ejecutar() throws SQLException {
-		// insertarAlumno();
-		// insertarGrupo();
-		mostrarAlumnos();
-		// modificarNombre();
-		// mostrar();
-		guardarAlumnosJson();
+		mGP();
 
 	}
 
@@ -58,16 +54,16 @@ public class Controller {
 				modificarNombre();
 				break;
 			case 7:
-
+				eliminarAlumno();
 				break;
 			case 8:
-
+				eliminarAlumnosGrupo();
 				break;
 			case 9:
-				// guardarJSON();
+				guardarGruposJson();
 				break;
 			case 10:
-
+				leerGruposJson();
 				break;
 			case 11:
 				System.out.println("Saliendo");
@@ -77,7 +73,7 @@ public class Controller {
 				System.out.println("Opción no válida");
 			}
 
-		} while (opcion != 0);
+		} while (opcion != 11);
 	}
 
 	public void insertarAlumno() throws SQLException {
@@ -138,6 +134,11 @@ public class Controller {
 	public void leerGruposJson() throws SQLException {
 		daoG.leerGruposJSON();
 		vista.mensaje("Grupos leídos desde JSON y guardados en BD");
+	}
+	
+	public void mGP()throws SQLException {
+		List<Alumnos> l = daoA.mPG(vista.leerIdGrupo());
+		vista.mPG(l);
 	}
 
 }

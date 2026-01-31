@@ -13,6 +13,8 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -25,7 +27,9 @@ public class AlumnosDaoImpl implements AlumnosDao {
 	static FileWriter fw;
 
 	private static AlumnosDaoImpl instance;
-
+	
+	private static final Logger logger = LogManager.getLogger(AlumnosDaoImpl.class);
+	
 	static {
 		instance = new AlumnosDaoImpl();
 	}
@@ -249,6 +253,46 @@ public class AlumnosDaoImpl implements AlumnosDao {
 		}
 
 		return result;
+	}
+
+	@Override
+	public List<Alumnos> mPG(int id) throws SQLException {
+		// TODO Auto-generated method stub
+		List<Alumnos> lista = new ArrayList<>();
+		String sql = "SELECT * from alumnos2 WHERE grupo_id = ?";
+		
+		try (Connection conn = MyDataSource.getConnection();
+				PreparedStatement ps = conn.prepareStatement(sql)){
+			
+			ps.setInt(1, id);
+			
+			
+			
+			try (ResultSet rs = ps.executeQuery();){
+				
+				while (rs.next()) {
+					Alumnos	a = new Alumnos(rs.getInt("nia"), rs.getString("nombre"), rs.getString("apellidos"),
+							rs.getString("genero"), rs.getDate("fecha_nacimiento").toLocalDate(), rs.getInt("grupo_id"));
+
+					lista.add(a);
+				}
+				
+				logger.info("LOGGER FUNCIONA");
+				
+			} catch (Exception e) {
+				logger.error("no conecta con la base de adatos ", e);
+				e.printStackTrace();
+			}
+			
+			
+			
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return lista;
+		
 	}
 
 }

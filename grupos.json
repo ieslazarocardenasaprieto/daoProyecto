@@ -1,0 +1,14 @@
+[
+    {
+        "id_grupo": 1,
+        "ciclo": "DAM",
+        "curso": "2",
+        "nombre_grupo": "DAM 2 "
+    },
+    {
+        "id_grupo": 2,
+        "ciclo": "DAW",
+        "curso": "2",
+        "nombre_grupo": "DAW2"
+    }
+]

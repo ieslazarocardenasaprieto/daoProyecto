@@ -63,7 +63,7 @@ public class GrupoDaoImpl implements GrupoDao {
 	@Override
 	public void guardarGruposJSON() {
 
-		String sql = "SELECT id, nombre FROM grupos";
+		String sql = "SELECT id_grupo, nombre_grupo, ciclo, curso FROM grupos";
 
 		try (Connection conn = MyDataSource.getConnection();
 				PreparedStatement ps = conn.prepareStatement(sql);
@@ -74,8 +74,10 @@ public class GrupoDaoImpl implements GrupoDao {
 			while (rs.next()) {
 				JSONObject gJ = new JSONObject();
 
-				gJ.put("id", rs.getInt("id"));
-				gJ.put("nombre", rs.getString("nombre"));
+				gJ.put("id_grupo", rs.getInt("id_grupo"));
+				gJ.put("nombre_grupo", rs.getString("nombre_grupo"));
+				gJ.put("ciclo", rs.getString("ciclo"));
+				gJ.put("curso", rs.getString("curso"));
 
 				gruposJSON.put(gJ);
 			}

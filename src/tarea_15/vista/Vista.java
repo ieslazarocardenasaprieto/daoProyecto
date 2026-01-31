@@ -21,4 +21,7 @@ public interface Vista {
 	int menu();
 
 	int leerIdGrupo();
+	
+	void mPG(List<Alumnos> alumnos);
+	
 }

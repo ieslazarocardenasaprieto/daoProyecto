@@ -19,4 +19,6 @@ public interface AlumnosDao {
 	int eliminarAlumnosPorGrupo(int idGrupo) throws SQLException;
 
 	int eliminarAlumno(int nia) throws SQLException;
+	
+	List<Alumnos> mPG(int nia)throws SQLException;
 }
