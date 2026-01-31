@@ -115,4 +115,30 @@ public class Controller {
 		vista.mensaje("\n Se leyo el JSON y se guardaron los resultados en la Base de Datos  ");
 	}
 	
+	// 7. Eliminar alumno por NIA
+	public void eliminarAlumno() throws SQLException {
+	    int nia = vista.leerNia();
+	    daoA.eliminarAlumno(nia);
+	    vista.mensaje("Alumno eliminado correctamente");
+	}
+
+	// 8. Eliminar alumnos de un grupo
+	public void eliminarAlumnosGrupo() throws SQLException {
+	    int id = vista.leerIdGrupo();
+	    daoA.eliminarAlumnosPorGrupo(id);
+	    vista.mensaje("Alumnos del grupo eliminados");
+	}
+
+	// 9. Guardar grupos en JSON
+	public void guardarGruposJson() throws SQLException {
+	    daoG.guardarGruposJSON();
+	    vista.mensaje("Grupos guardados en JSON");
+	}
+
+	// 10. Leer grupos desde JSON
+	public void leerGruposJson() throws SQLException {
+	    daoG.leerGruposJSON();
+	    vista.mensaje("Grupos leídos desde JSON y guardados en BD");
+	}
+	
 }

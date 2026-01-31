@@ -88,6 +88,15 @@ public class VistaConsola implements Vista{
 		sc.nextLine();
 		return nia;
 	}
+
+	@Override
+	public int leerIdGrupo() {
+	    System.out.print("Introduce ID del grupo: ");
+	    int id = sc.nextInt();
+	    sc.nextLine();
+	    return id;
+	}
+	
 	@Override
 	public int menu() {
 		

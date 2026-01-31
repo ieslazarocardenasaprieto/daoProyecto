@@ -11,4 +11,6 @@ public interface AlumnosDao {
 	int modificarNombre(int nia, String nombre) throws SQLException;
 	void guardarAlumnosJSON();
 	void leerAlumnosJSON();
+	int eliminarAlumnosPorGrupo(int idGrupo) throws SQLException;
+	int eliminarAlumno(int nia) throws SQLException;
 }

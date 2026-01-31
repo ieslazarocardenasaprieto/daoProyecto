@@ -218,8 +218,52 @@ public class AlumnosDaoImpl implements AlumnosDao{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
-        
-
 	}
+	
+	@Override
+	public int eliminarAlumno(int nia) throws SQLException {
+
+	    String sql = "DELETE FROM alumnos2 WHERE nia = ?";
+
+	    int result = 0;
+
+	    try (Connection conn = MyDataSource.getConnection();
+	         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+	        ps.setInt(1, nia);
+
+	        result = ps.executeUpdate();
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return result;
+	}
+	
+	@Override
+	public int eliminarAlumnosPorGrupo(int idGrupo) throws SQLException {
+
+	    String sql = "DELETE FROM alumnos2 WHERE grupo_id = ?";
+
+	    int result = 0;
+
+	    try (Connection conn = MyDataSource.getConnection();
+	         PreparedStatement ps = conn.prepareStatement(sql)) {
+
+	        ps.setInt(1, idGrupo);
+
+	        result = ps.executeUpdate();
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return result;
+	}
+	
+	
+	
+	
+	
 }

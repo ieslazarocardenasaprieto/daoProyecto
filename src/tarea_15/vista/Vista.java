@@ -13,4 +13,5 @@ public interface Vista {
 	int leerNia();
 	String leerNombre();
 	int menu();
+	int leerIdGrupo();
 }
